@@ -4,113 +4,84 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="تاكسي خنشلة - احجز سيارة أجرة بسرعة واتصل بالسائق مباشرة عبر الهاتف أو واتساب، على مدار الساعة.">
-<meta name="theme-color" content="#FFD700">
+<meta name="theme-color" content="#0a0a0a">
 <title>تاكسي خنشلة | وصلني خنشلة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Cairo',sans-serif;background:#0a0a0a;color:#fff;line-height:1.7}
-html{scroll-behavior:smooth}
-
-/* Hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;background:radial-gradient(ellipse at 50% 25%,#3a3000 0%,#0a0a0a 65%);overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:clamp(200px,40vh,420px);background:linear-gradient(135deg,rgba(255,215,0,0.1),transparent);pointer-events:none}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px clamp(180px,34vh,380px);background:radial-gradient(ellipse at 50% 25%,#3a3000 0%,#0a0a0a 65%);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:clamp(200px,40vh,420px);background:url('images/hero.jpg') center bottom/cover no-repeat;pointer-events:none}
 .hero>*{position:relative;z-index:1}
-.hero-badge{background:#FFD700;color:#000;padding:10px 25px;border-radius:50px;font-weight:800;font-size:1.1rem;margin-bottom:25px;box-shadow:0 8px 30px rgba(255,215,0,0.4)}
-.hero h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:900;margin-bottom:20px;text-shadow:0 4px 30px rgba(0,0,0,0.8)}
+@media (max-width:700px){.hero::after{background-position:27% bottom}}
+.hero-badge{background:#FFD700;color:#000;padding:10px 25px;border-radius:50px;font-weight:800;font-size:1.1rem;margin-bottom:25px}
+.hero h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:900;margin-bottom:20px}
 .hero h1 span{color:#FFD700}
-.hero p{font-size:1.2rem;color:#ddd;max-width:700px;margin-bottom:35px;text-shadow:0 2px 15px rgba(0,0,0,0.8)}
+.hero p{font-size:1.2rem;color:#ddd;max-width:700px;margin-bottom:35px}
 .btn{display:inline-block;padding:16px 40px;border-radius:50px;text-decoration:none;font-weight:700;margin:5px;transition:.3s}
-.btn-y{background:#FFD700;color:#000;box-shadow:0 8px 30px rgba(255,215,0,0.4)}
-.btn-y:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(255,215,0,0.6)}
-.btn-o{border:2px solid #FFD700;color:#FFD700;background:rgba(0,0,0,0.4)}
+.btn-y{background:#FFD700;color:#000}
+.btn-y:hover{transform:translateY(-3px)}
+.btn-o{border:2px solid #FFD700;color:#FFD700}
 .btn-o:hover{background:#FFD700;color:#000}
-
-/* Stats */
 .stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;padding:50px 20px;background:#2a2a2a;border-top:3px solid #FFD700}
 .stat{text-align:center}
 .stat h3{font-size:2.8rem;font-weight:900;color:#FFD700}
 .stat p{color:#b0b0b0;font-weight:600}
-
-/* Sections */
 section{padding:80px 20px;max-width:1200px;margin:0 auto}
 .sec-head{text-align:center;margin-bottom:50px}
 .sec-head .tag{color:#FFD700;font-weight:700;font-size:0.95rem}
 .sec-head h2{font-size:clamp(2rem,4vw,3rem);font-weight:900;margin:12px 0}
 .sec-head p{color:#b0b0b0}
-
-/* Features */
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px}
 .feat{background:#2a2a2a;border:2px solid transparent;border-radius:20px;padding:30px 20px;text-align:center;transition:.3s}
 .feat:hover{border-color:#FFD700;transform:translateY(-8px)}
 .feat i{font-size:2.5rem;color:#FFD700;margin-bottom:15px}
 .feat h3{font-size:1.3rem;font-weight:800;margin-bottom:10px}
 .feat p{color:#b0b0b0}
-
-/* Drivers */
 .drivers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
 .driver{background:#2a2a2a;border-radius:20px;overflow:hidden;transition:.3s;border:2px solid transparent}
 .driver:hover{border-color:#FFD700;transform:translateY(-8px)}
 .driver-img{height:220px;overflow:hidden;position:relative;background:#1a1a1a}
-.driver-img img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block;transition:.5s}
-.driver:hover .driver-img img{transform:scale(1.08)}
+.driver-img img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
+.driver-img .ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#666;font-size:3rem;gap:6px}
+.driver-img .ph small{font-size:.9rem;font-family:'Cairo',sans-serif}
 .driver-img .st{position:absolute;top:12px;right:12px;background:#2ecc71;color:#fff;padding:5px 14px;border-radius:20px;font-size:0.85rem;font-weight:700;z-index:2}
 .driver-img .st.busy{background:#e74c3c}
 .driver-info{padding:20px}
 .driver-info h3{font-size:1.2rem;font-weight:800;margin-bottom:8px}
 .driver-info .car{color:#b0b0b0;margin-bottom:10px}
 .driver-info .rating{color:#FFD700;margin-bottom:15px}
-.driver-info a{display:inline-block;background:#FFD700;color:#000;padding:10px 22px;border-radius:25px;text-decoration:none;font-weight:700;transition:.3s}
-.driver-info a:hover{transform:scale(1.05)}
-
-/* Steps */
+.driver-info a{display:inline-block;background:#FFD700;color:#000;padding:10px 22px;border-radius:25px;text-decoration:none;font-weight:700}
 .steps-sec{background:#2a2a2a;padding:80px 20px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px;max-width:1200px;margin:0 auto}
 .step{background:#0a0a0a;border:2px solid #FFD700;border-radius:20px;padding:30px 20px;text-align:center;position:relative}
 .step-num{position:absolute;top:-20px;right:50%;transform:translateX(50%);width:45px;height:45px;background:#FFD700;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem}
 .step h3{margin:15px 0 10px;font-weight:800}
 .step p{color:#b0b0b0}
-
-/* Booking */
 .booking{background:#2a2a2a;border:2px solid #FFD700;border-radius:25px;padding:40px 25px;max-width:550px;margin:0 auto}
 .fg{margin-bottom:20px}
 .fg label{display:block;margin-bottom:8px;font-weight:700;color:#FFD700}
 .fg input{width:100%;padding:14px;background:#0a0a0a;border:2px solid rgba(255,215,0,0.3);border-radius:10px;color:#fff;font-size:1rem;font-family:'Cairo',sans-serif}
 .fg input:focus{border-color:#FFD700;outline:none}
-.submit{width:100%;background:#FFD700;color:#000;padding:16px;border:none;border-radius:50px;font-size:1.1rem;font-weight:800;cursor:pointer;font-family:'Cairo',sans-serif;transition:.3s}
-.submit:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,215,0,0.4)}
-
-/* QR */
+.submit{width:100%;background:#FFD700;color:#000;padding:16px;border:none;border-radius:50px;font-size:1.1rem;font-weight:800;cursor:pointer;font-family:'Cairo',sans-serif}
 .qr-sec{background:linear-gradient(135deg,rgba(255,215,0,0.1),rgba(255,165,0,0.1));border:2px solid #FFD700;border-radius:25px;padding:50px 25px;text-align:center;max-width:600px;margin:0 auto}
 .qr-sec h2{font-size:1.8rem;font-weight:900;margin-bottom:15px}
 .qr-sec h2 span{color:#FFD700}
 .qr-sec>p{color:#b0b0b0;margin-bottom:25px}
-.qr-frame{background:#fff;padding:15px;border-radius:15px;display:inline-block;box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.qr-frame{background:#fff;padding:15px;border-radius:15px;display:inline-block}
 .qr-frame img{width:200px;height:200px;display:block}
 .qr-sec .note{color:#FFD700;font-weight:700;margin-top:20px}
-
-/* Contact */
 .contact-sec{background:linear-gradient(135deg,#FFD700,#FFA500);border-radius:25px;padding:60px 25px;text-align:center;color:#000;max-width:1100px;margin:0 auto}
 .contact-sec h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;margin-bottom:15px}
 .contact-sec p{font-size:1.1rem;margin-bottom:25px}
-.contact-sec a{display:inline-block;background:#000;color:#FFD700;padding:15px 35px;border-radius:50px;text-decoration:none;font-weight:800;margin:5px;transition:.3s}
-.contact-sec a:hover{transform:translateY(-4px) scale(1.05)}
-
-/* Footer */
+.contact-sec a{display:inline-block;background:#000;color:#FFD700;padding:15px 35px;border-radius:50px;text-decoration:none;font-weight:800;margin:5px}
+.wa-float{position:fixed;bottom:20px;left:20px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;text-decoration:none;z-index:999;box-shadow:0 5px 20px rgba(37,211,102,0.5)}
 footer{background:#2a2a2a;border-top:3px solid #FFD700;text-align:center;padding:30px 20px;color:#b0b0b0}
 footer strong{color:#FFD700}
-
-/* WhatsApp Float */
-.wa-float{position:fixed;bottom:20px;left:20px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;text-decoration:none;z-index:999;box-shadow:0 5px 20px rgba(37,211,102,0.5);animation:bp 2s infinite}
-@keyframes bp{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0.5)}50%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
-
-/* Accessibility */
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #FFD700;outline-offset:3px}
+html{scroll-behavior:smooth}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-
-/* Responsive */
-@media(max-width:768px){.stats{gap:25px}.stat h3{font-size:2.2rem}section{padding:60px 15px}}
 </style>
 </head>
 <body>
@@ -159,7 +130,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #FFD7
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Renault_Symbol_2013.jpg/800px-Renault_Symbol_2013.jpg" alt="رينو سيمبول أبيض">
+<img loading="lazy" decoding="async" src="images/symbol.jpg" alt="رينو سيمبول أبيض">
 </div>
 <div class="driver-info">
 <h3>أحمد بن علي</h3>
@@ -172,7 +143,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #FFD7
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Peugeot_301_2014.jpg/800px-Peugeot_301_2014.jpg" alt="بيجو 301 رمادي">
+<img loading="lazy" decoding="async" src="images/p301.jpg" alt="بيجو 301 رمادي">
 </div>
 <div class="driver-info">
 <h3>محمد بوزيان</h3>
@@ -185,7 +156,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #FFD7
 <div class="driver">
 <div class="driver-img">
 <span class="st busy">مشغول</span>
-<img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Hyundai_i10_II_front_20140301.jpg/800px-Hyundai_i10_II_front_20140301.jpg" alt="هيونداي i10 أسود">
+<img loading="lazy" decoding="async" src="images/i10.jpg" alt="هيونداي i10 أسود">
 </div>
 <div class="driver-info">
 <h3>يوسف حمداني</h3>
@@ -198,7 +169,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #FFD7
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dacia_Logan_II_front_20130605.jpg/800px-Dacia_Logan_II_front_20130605.jpg" alt="داسيا لوغان فضي">
+<img loading="lazy" decoding="async" src="images/logan.jpg" alt="داسيا لوغان فضي">
 </div>
 <div class="driver-info">
 <h3>كريم مسعودي</h3>
@@ -211,7 +182,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #FFD7
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Chevrolet_Aveo_T300_front_20120602.jpg/800px-Chevrolet_Aveo_T300_front_20120602.jpg" alt="شيفروليه أفيو أبيض">
+<img loading="lazy" decoding="async" src="images/aveo.jpg" alt="شيفروليه أفيو أبيض">
 </div>
 <div class="driver-info">
 <h3>سمير بوعلام</h3>
@@ -224,7 +195,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #FFD7
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Kia_Rio_IV_front_20170512.jpg/800px-Kia_Rio_IV_front_20170512.jpg" alt="كيا ريو أحمر">
+<div class="ph"><i class="fas fa-car-side"></i><small>الصورة قريباً</small></div>
 </div>
 <div class="driver-info">
 <h3>رضا خالدي</h3>
