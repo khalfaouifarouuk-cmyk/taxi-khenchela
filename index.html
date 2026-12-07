@@ -11,16 +11,20 @@
 :root{--yellow:#FFD700;--black:#1a1a1a;--dark:#0a0a0a;--gray:#2a2a2a;--txt:#fff;--muted:#b0b0b0}
 body{background:var(--dark);color:var(--txt);line-height:1.7;overflow-x:hidden}
 
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;position:relative;background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.8)),url('https://images.unsplash.com/photo-1449965408869-ebd13bc9e5a8?w=1920&q=80');background-size:cover;background-position:center}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(0.4)}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,0.6),rgba(255,215,0,0.15));z-index:1}
+.hero>*{position:relative;z-index:2}
 .hero-badge{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--black);padding:10px 25px;border-radius:50px;font-weight:800;font-size:1.1rem;margin-bottom:25px;box-shadow:0 8px 30px rgba(255,215,0,0.4)}
 .hero h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:900;margin-bottom:20px;text-shadow:0 4px 30px rgba(0,0,0,0.8)}
 .hero h1 span{color:var(--yellow)}
-.hero p{font-size:clamp(1.1rem,2.5vw,1.4rem);color:var(--muted);max-width:700px;margin-bottom:35px}
+.hero p{font-size:clamp(1.1rem,2.5vw,1.4rem);color:#eee;max-width:700px;margin-bottom:35px;text-shadow:0 2px 15px rgba(0,0,0,0.8)}
 .hero-btns{display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
 .btn{padding:16px 40px;border-radius:50px;text-decoration:none;font-weight:700;font-size:1.05rem;transition:.3s;display:inline-flex;align-items:center;gap:10px}
 .btn-yellow{background:var(--yellow);color:var(--black);box-shadow:0 8px 30px rgba(255,215,0,0.4)}
 .btn-yellow:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(255,215,0,0.6)}
-.btn-outline{border:2px solid var(--yellow);color:var(--yellow)}
+.btn-outline{border:2px solid var(--yellow);color:var(--yellow);background:rgba(0,0,0,0.4)}
 .btn-outline:hover{background:var(--yellow);color:var(--black)}
 
 .stats{display:flex;justify-content:center;gap:50px;flex-wrap:wrap;padding:50px 20px;background:var(--gray);border-top:3px solid var(--yellow)}
@@ -44,8 +48,10 @@ section{padding:90px 20px;max-width:1200px;margin:0 auto}
 .drivers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px}
 .driver-card{background:var(--gray);border-radius:20px;overflow:hidden;transition:.3s;border:2px solid transparent}
 .driver-card:hover{border-color:var(--yellow);transform:translateY(-8px)}
-.driver-img{height:200px;background:linear-gradient(135deg,var(--yellow),#FFA500);display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative}
-.driver-status{position:absolute;top:15px;right:15px;background:#2ecc71;color:#fff;padding:5px 15px;border-radius:20px;font-size:0.85rem;font-weight:700}
+.driver-img{height:200px;overflow:hidden;position:relative}
+.driver-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.driver-card:hover .driver-img img{transform:scale(1.1)}
+.driver-status{position:absolute;top:15px;right:15px;background:#2ecc71;color:#fff;padding:6px 16px;border-radius:20px;font-size:0.85rem;font-weight:700;z-index:2}
 .driver-status.busy{background:#e74c3c}
 .driver-info{padding:25px}
 .driver-info h3{font-size:1.3rem;font-weight:800;margin-bottom:8px}
@@ -65,10 +71,18 @@ section{padding:90px 20px;max-width:1200px;margin:0 auto}
 .booking-form{background:var(--gray);border-radius:25px;padding:50px 30px;max-width:600px;margin:0 auto;border:2px solid var(--yellow)}
 .form-group{margin-bottom:25px}
 .form-group label{display:block;margin-bottom:10px;font-weight:700;color:var(--yellow)}
-.form-group input,.form-group select{width:100%;padding:15px;background:var(--dark);border:2px solid rgba(255,215,0,0.3);border-radius:10px;color:var(--txt);font-size:1rem;transition:.3s}
+.form-group input,.form-group select{width:100%;padding:15px;background:var(--dark);border:2px solid rgba(255,215,0,0.3);border-radius:10px;color:var(--txt);font-size:1rem;transition:.3s;font-family:'Cairo',sans-serif}
 .form-group input:focus,.form-group select:focus{border-color:var(--yellow);outline:none}
-.submit-btn{width:100%;background:var(--yellow);color:var(--black);padding:18px;border:none;border-radius:50px;font-size:1.1rem;font-weight:800;cursor:pointer;transition:.3s}
+.submit-btn{width:100%;background:var(--yellow);color:var(--black);padding:18px;border:none;border-radius:50px;font-size:1.1rem;font-weight:800;cursor:pointer;transition:.3s;font-family:'Cairo',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px}
 .submit-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,215,0,0.4)}
+
+.qr-box{background:linear-gradient(135deg,rgba(255,215,0,0.12),rgba(255,165,0,0.12));border:2px solid var(--yellow);border-radius:30px;padding:60px 30px;text-align:center;max-width:700px;margin:0 auto}
+.qr-box h2{font-size:2rem;font-weight:900;margin-bottom:15px}
+.qr-box h2 span{color:var(--yellow)}
+.qr-box>p{color:var(--muted);margin-bottom:30px}
+.qr-frame{background:#fff;padding:20px;border-radius:20px;display:inline-block;box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.qr-frame img{width:220px;height:220px;display:block}
+.qr-box .note{color:var(--yellow);font-weight:700;margin-top:25px}
 
 .contact-box{background:linear-gradient(135deg,var(--yellow),#FFA500);border-radius:30px;padding:70px 30px;text-align:center;color:var(--black);max-width:1150px;margin:0 auto}
 .contact-box h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:900;margin-bottom:20px}
@@ -89,6 +103,7 @@ footer strong{color:var(--yellow)}
 <body>
 
 <div class="hero">
+<div class="hero-bg"><img src="https://images.unsplash.com/photo-14498249134cb23ed-9b3f4c371ff3?w=1920&q=80" alt=""></div>
 <div class="hero-badge">🚕 أسرع خدمة تاكسي في خنشلة</div>
 <h1>وصلني <span>خنشلة</span></h1>
 <p>خدمة نقل احترافية - سائقون محترفون - أسعار مناسبة - متاحون 24/7</p>
@@ -131,8 +146,8 @@ footer strong{color:var(--yellow)}
 
 <div class="driver-card">
 <div class="driver-img">
-🚗
 <span class="driver-status">متاح</span>
+<img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&q=80" alt="رينو سيمبول">
 </div>
 <div class="driver-info">
 <h3>أحمد بن علي</h3>
@@ -144,8 +159,8 @@ footer strong{color:var(--yellow)}
 
 <div class="driver-card">
 <div class="driver-img">
-🚗
 <span class="driver-status">متاح</span>
+<img src="https://images.unsplash.com/photo-1549317660-bd33f88f287e?w=600&q=80" alt="بيجو 301">
 </div>
 <div class="driver-info">
 <h3>محمد بوزيان</h3>
@@ -157,8 +172,8 @@ footer strong{color:var(--yellow)}
 
 <div class="driver-card">
 <div class="driver-img">
-🚗
 <span class="driver-status busy">مشغول</span>
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80" alt="هيونداي i10">
 </div>
 <div class="driver-info">
 <h3>يوسف حمداني</h3>
@@ -170,8 +185,8 @@ footer strong{color:var(--yellow)}
 
 <div class="driver-card">
 <div class="driver-img">
-🚗
 <span class="driver-status">متاح</span>
+<img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80" alt="داسيا لوغان">
 </div>
 <div class="driver-info">
 <h3>كريم مسعودي</h3>
@@ -183,8 +198,8 @@ footer strong{color:var(--yellow)}
 
 <div class="driver-card">
 <div class="driver-img">
-🚗
 <span class="driver-status">متاح</span>
+<img src="https://images.unsplash.com/photo-1583121274602-3e2820c89701?w=600&q=80" alt="شيفروليه أفيو">
 </div>
 <div class="driver-info">
 <h3>سمير بوعلام</h3>
@@ -196,8 +211,8 @@ footer strong{color:var(--yellow)}
 
 <div class="driver-card">
 <div class="driver-img">
-🚗
 <span class="driver-status">متاح</span>
+<img src="https://images.unsplash.com/photo-1494976388531-d1058454c725?w=600&q=80" alt="كيا ريو">
 </div>
 <div class="driver-info">
 <h3>رضا خالدي</h3>
@@ -241,34 +256,43 @@ footer strong{color:var(--yellow)}
 <div class="sec-head">
 <div class="tag">حجز مسبق</div>
 <h2>احجز رحلتك مسبقاً</h2>
-<p>للرحلات المجدولة والمطارات</p>
+<p>املأ النموذج وسنؤكد حجزك عبر واتساب</p>
 </div>
 <div class="booking-form">
 <div class="form-group">
 <label><i class="fas fa-user"></i> الاسم الكامل</label>
-<input type="text" placeholder="أدخل اسمك">
+<input type="text" id="clientName" placeholder="أدخل اسمك">
 </div>
 <div class="form-group">
 <label><i class="fas fa-phone"></i> رقم الهاتف</label>
-<input type="tel" placeholder="0551234567">
+<input type="tel" id="clientPhone" placeholder="0551234567">
 </div>
 <div class="form-group">
 <label><i class="fas fa-map-marker-alt"></i> نقطة الانطلاق</label>
-<input type="text" placeholder="من أين؟">
+<input type="text" id="pickup" placeholder="من أين؟">
 </div>
 <div class="form-group">
 <label><i class="fas fa-flag-checkered"></i> الوجهة</label>
-<input type="text" placeholder="إلى أين؟">
+<input type="text" id="dropoff" placeholder="إلى أين؟">
 </div>
 <div class="form-group">
 <label><i class="fas fa-calendar"></i> التاريخ</label>
-<input type="date">
+<input type="date" id="tripDate">
 </div>
 <div class="form-group">
 <label><i class="fas fa-clock"></i> الوقت</label>
-<input type="time">
+<input type="time" id="tripTime">
 </div>
-<button class="submit-btn"><i class="fas fa-check"></i> تأكيد الحجز</button>
+<button class="submit-btn" onclick="sendBooking()"><i class="fab fa-whatsapp"></i> تأكيد الحجز عبر واتساب</button>
+</div>
+</section>
+
+<section>
+<div class="qr-box">
+<h2>امسح الكود وادخل <span>تاكسي خنشلة</span> 🚕</h2>
+<p>ضع هذا الكود في السيارة أو المحل - الزبون يمسح ويطلب مباشرة</p>
+<div class="qr-frame"><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://khalfaouifarouuk-cmyk.github.io/taxi-khenchela/" alt="QR"></div>
+<div class="note">📱 افتح كاميرا هاتفك وامسح</div>
 </div>
 </section>
 
@@ -289,6 +313,21 @@ footer strong{color:var(--yellow)}
 </footer>
 
 <a href="https://wa.me/213551837779?text=مرحباً،%20أحتاج%20تاكسي" class="wa-float"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+function sendBooking(){
+  const n=document.getElementById('clientName').value;
+  const p=document.getElementById('clientPhone').value;
+  const pk=document.getElementById('pickup').value;
+  const dr=document.getElementById('dropoff').value;
+  const d=document.getElementById('tripDate').value;
+  const t=document.getElementById('tripTime').value;
+  if(!n||!p||!pk||!dr||!d||!t){alert('⚠️ يرجى ملء جميع الحقول!');return;}
+  const msg='مرحباً، أريد حجز رحلة تاكسي:%0A👤 '+n+'%0A📱 '+p+'%0A📍 من: '+pk+'%0A🏁 إلى: '+dr+'%0A📅 التاريخ: '+d+'%0A⏰ الوقت: '+t;
+  window.open('https://wa.me/213551837779?text='+msg,'_blank');
+}
+document.getElementById('tripDate').min=new Date().toISOString().split('T')[0];
+</script>
 
 </body>
 </html>
