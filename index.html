@@ -9,7 +9,11 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Cairo',sans-serif;background:#0a0a0a;color:#fff;line-height:1.7}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;position:relative;background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),url('https://images.unsplash.com/photo-14498249134cb23ed-9b3f4c371ff3?w=1920') center/cover no-repeat}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;position:relative;background:#111}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(0.35)}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,0.5),rgba(255,215,0,0.1));z-index:1}
+.hero>*{position:relative;z-index:2}
 .hero-badge{background:#FFD700;color:#000;padding:10px 25px;border-radius:50px;font-weight:800;font-size:1.1rem;margin-bottom:25px}
 .hero h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:900;margin-bottom:20px}
 .hero h1 span{color:#FFD700}
@@ -37,7 +41,7 @@ section{padding:80px 20px;max-width:1200px;margin:0 auto}
 .drivers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
 .driver{background:#2a2a2a;border-radius:20px;overflow:hidden;transition:.3s;border:2px solid transparent}
 .driver:hover{border-color:#FFD700;transform:translateY(-8px)}
-.driver-img{height:200px;overflow:hidden;position:relative}
+.driver-img{height:200px;overflow:hidden;position:relative;background:#1a1a1a}
 .driver-img img{width:100%;height:100%;object-fit:cover;display:block}
 .driver-img .st{position:absolute;top:12px;right:12px;background:#2ecc71;color:#fff;padding:5px 14px;border-radius:20px;font-size:0.85rem;font-weight:700}
 .driver-img .st.busy{background:#e74c3c}
@@ -77,6 +81,7 @@ footer strong{color:#FFD700}
 <body>
 
 <div class="hero">
+<div class="hero-bg"><img src="https://images.unsplash.com/photo-14498249134cb23ed-9b3f4c371ff3?w=1920&q=80" alt=""></div>
 <div class="hero-badge">🚕 أسرع خدمة تاكسي في خنشلة</div>
 <h1>وصلني <span>خنشلة</span></h1>
 <p>خدمة نقل احترافية - سائقون محترفون - أسعار مناسبة - متاحون 24/7</p>
@@ -120,7 +125,7 @@ footer strong{color:#FFD700}
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<img src="https://images.unsplash.com/photo-1549317660-bd33f88f287e?w=600" alt="سيارة">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Renault_Symbol_2013.jpg/800px-Renault_Symbol_2013.jpg" alt="رينو سيمبول أبيض">
 </div>
 <div class="driver-info">
 <h3>أحمد بن علي</h3>
@@ -133,7 +138,7 @@ footer strong{color:#FFD700}
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600" alt="سيارة">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Peugeot_301_2014.jpg/800px-Peugeot_301_2014.jpg" alt="بيجو 301 رمادي">
 </div>
 <div class="driver-info">
 <h3>محمد بوزيان</h3>
@@ -146,7 +151,7 @@ footer strong{color:#FFD700}
 <div class="driver">
 <div class="driver-img">
 <span class="st busy">مشغول</span>
-<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600" alt="سيارة">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Hyundai_i10_II_front_20140301.jpg/800px-Hyundai_i10_II_front_20140301.jpg" alt="هيونداي i10 أسود">
 </div>
 <div class="driver-info">
 <h3>يوسف حمداني</h3>
@@ -159,7 +164,7 @@ footer strong{color:#FFD700}
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600" alt="سيارة">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dacia_Logan_II_front_20130605.jpg/800px-Dacia_Logan_II_front_20130605.jpg" alt="داسيا لوغان فضي">
 </div>
 <div class="driver-info">
 <h3>كريم مسعودي</h3>
@@ -172,7 +177,7 @@ footer strong{color:#FFD700}
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=600" alt="سيارة">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Chevrolet_Aveo_T300_front_20120602.jpg/800px-Chevrolet_Aveo_T300_front_20120602.jpg" alt="شيفروليه أفيو أبيض">
 </div>
 <div class="driver-info">
 <h3>سمير بوعلام</h3>
@@ -185,7 +190,7 @@ footer strong{color:#FFD700}
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600" alt="سيارة">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Kia_Rio_IV_front_20170512.jpg/800px-Kia_Rio_IV_front_20170512.jpg" alt="كيا ريو أحمر">
 </div>
 <div class="driver-info">
 <h3>رضا خالدي</h3>
