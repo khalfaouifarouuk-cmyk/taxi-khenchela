@@ -11,7 +11,7 @@
 :root{--yellow:#FFD700;--black:#1a1a1a;--dark:#0a0a0a;--gray:#2a2a2a;--txt:#fff;--muted:#b0b0b0}
 body{background:var(--dark);color:var(--txt);line-height:1.7;overflow-x:hidden}
 
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden;background:#1a1a1a}
 .hero-bg{position:absolute;inset:0;z-index:0}
 .hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(0.35)}
 .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,0.5),rgba(255,215,0,0.1));z-index:1}
@@ -71,8 +71,8 @@ section{padding:90px 20px;max-width:1200px;margin:0 auto}
 .booking-form{background:var(--gray);border-radius:25px;padding:50px 30px;max-width:600px;margin:0 auto;border:2px solid var(--yellow)}
 .form-group{margin-bottom:25px}
 .form-group label{display:block;margin-bottom:10px;font-weight:700;color:var(--yellow)}
-.form-group input,.form-group select{width:100%;padding:15px;background:var(--dark);border:2px solid rgba(255,215,0,0.3);border-radius:10px;color:var(--txt);font-size:1rem;transition:.3s;font-family:'Cairo',sans-serif}
-.form-group input:focus,.form-group select:focus{border-color:var(--yellow);outline:none}
+.form-group input{width:100%;padding:15px;background:var(--dark);border:2px solid rgba(255,215,0,0.3);border-radius:10px;color:var(--txt);font-size:1rem;transition:.3s;font-family:'Cairo',sans-serif}
+.form-group input:focus{border-color:var(--yellow);outline:none}
 .submit-btn{width:100%;background:var(--yellow);color:var(--black);padding:18px;border:none;border-radius:50px;font-size:1.1rem;font-weight:800;cursor:pointer;transition:.3s;font-family:'Cairo',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px}
 .submit-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,215,0,0.4)}
 
@@ -103,7 +103,7 @@ footer strong{color:var(--yellow)}
 <body>
 
 <div class="hero">
-<div class="hero-bg"><img src="https://images.unsplash.com/photo-1449965408869-ebd13bc9e5a8?w=1920&q=80" alt="taxi"></div>
+<div class="hero-bg"><img src="https://loremflickr.com/1920/1080/taxi,night,city" alt="taxy"></div>
 <div class="hero-badge">🚕 أسرع خدمة تاكسي في خنشلة</div>
 <h1>وصلني <span>خنشلة</span></h1>
 <p>خدمة نقل احترافية - سائقون محترفون - أسعار مناسبة - متاحون 24/7</p>
@@ -147,7 +147,7 @@ footer strong{color:var(--yellow)}
 <div class="driver-card">
 <div class="driver-img">
 <span class="driver-status">متاح</span>
-<img src="https://images.unsplash.com/photo-1549317660-bd33f88f287e?w=600&q=80" alt="رينو سيمبول أبيض">
+<img src="https://loremflickr.com/600/400/white,car" alt="رينو سيمبول أبيض">
 </div>
 <div class="driver-info">
 <h3>أحمد بن علي</h3>
@@ -160,7 +160,7 @@ footer strong{color:var(--yellow)}
 <div class="driver-card">
 <div class="driver-img">
 <span class="driver-status">متاح</span>
-<img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80" alt="بيجو 301 رمادي">
+<img src="https://loremflickr.com/600/400/gray,car" alt="بيجو 301 رمادي">
 </div>
 <div class="driver-info">
 <h3>محمد بوزيان</h3>
@@ -173,7 +173,7 @@ footer strong{color:var(--yellow)}
 <div class="driver-card">
 <div class="driver-img">
 <span class="driver-status busy">مشغول</span>
-<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80" alt="هيونداي i10 أسود">
+<img src="https://loremflickr.com/600/400/black,car" alt="هيونداي أسود">
 </div>
 <div class="driver-info">
 <h3>يوسف حمداني</h3>
@@ -186,7 +186,7 @@ footer strong{color:var(--yellow)}
 <div class="driver-card">
 <div class="driver-img">
 <span class="driver-status">متاح</span>
-<img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&q=80" alt="داسيا لوغان فضي">
+<img src="https://loremflickr.com/600/400/silver,car" alt="داسيا فضي">
 </div>
 <div class="driver-info">
 <h3>كريم مسعودي</h3>
@@ -199,7 +199,7 @@ footer strong{color:var(--yellow)}
 <div class="driver-card">
 <div class="driver-img">
 <span class="driver-status">متاح</span>
-<img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=600&q=80" alt="شيفروليه أفيو أبيض">
+<img src="https://loremflickr.com/600/400/white,sedan" alt="شيفروليه أبيض">
 </div>
 <div class="driver-info">
 <h3>سمير بوعلام</h3>
@@ -212,7 +212,7 @@ footer strong{color:var(--yellow)}
 <div class="driver-card">
 <div class="driver-img">
 <span class="driver-status">متاح</span>
-<img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=80" alt="كيا ريو أحمر">
+<img src="https://loremflickr.com/600/400/red,car" alt="كيا أحمر">
 </div>
 <div class="driver-info">
 <h3>رضا خالدي</h3>
