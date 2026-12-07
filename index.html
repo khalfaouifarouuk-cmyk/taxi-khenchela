@@ -37,9 +37,9 @@ section{padding:80px 20px;max-width:1200px;margin:0 auto}
 .drivers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
 .driver{background:#2a2a2a;border-radius:20px;overflow:hidden;transition:.3s;border:2px solid transparent}
 .driver:hover{border-color:#FFD700;transform:translateY(-8px)}
-.driver-img{height:200px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
-.driver-img svg{width:80%;height:80%}
-.driver-img .st{position:absolute;top:12px;right:12px;background:#2ecc71;color:#fff;padding:5px 14px;border-radius:20px;font-size:0.85rem;font-weight:700}
+.driver-img{height:200px;overflow:hidden;position:relative;background:#1a1a1a}
+.driver-img img{width:100%;height:100%;object-fit:cover;display:block}
+.driver-img .st{position:absolute;top:12px;right:12px;background:#2ecc71;color:#fff;padding:5px 14px;border-radius:20px;font-size:0.85rem;font-weight:700;z-index:2}
 .driver-img .st.busy{background:#e74c3c}
 .driver-info{padding:20px}
 .driver-info h3{font-size:1.2rem;font-weight:800;margin-bottom:8px}
@@ -120,7 +120,7 @@ footer strong{color:#FFD700}
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="100" fill="#f0f0f0"/><path d="M40,70 L50,50 L150,50 L160,70 Z" fill="#ffffff" stroke="#333" stroke-width="2"/><circle cx="60" cy="75" r="10" fill="#333"/><circle cx="140" cy="75" r="10" fill="#333"/><text x="100" y="30" text-anchor="middle" font-size="12" fill="#333">رينو سيمبول - أبيض</text></svg>
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Renault_Symbol_2013.jpg/800px-Renault_Symbol_2013.jpg" alt="رينو سيمبول أبيض">
 </div>
 <div class="driver-info">
 <h3>أحمد بن علي</h3>
@@ -133,7 +133,7 @@ footer strong{color:#FFD700}
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="100" fill="#c0c0c0"/><path d="M40,70 L50,50 L150,50 L160,70 Z" fill="#a0a0a0" stroke="#333" stroke-width="2"/><circle cx="60" cy="75" r="10" fill="#333"/><circle cx="140" cy="75" r="10" fill="#333"/><text x="100" y="30" text-anchor="middle" font-size="12" fill="#fff">بيجو 301 - رمادي</text></svg>
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Peugeot_301_2014.jpg/800px-Peugeot_301_2014.jpg" alt="بيجو 301 رمادي">
 </div>
 <div class="driver-info">
 <h3>محمد بوزيان</h3>
@@ -146,7 +146,7 @@ footer strong{color:#FFD700}
 <div class="driver">
 <div class="driver-img">
 <span class="st busy">مشغول</span>
-<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="100" fill="#2a2a2a"/><path d="M40,70 L50,50 L150,50 L160,70 Z" fill="#1a1a1a" stroke="#fff" stroke-width="2"/><circle cx="60" cy="75" r="10" fill="#fff"/><circle cx="140" cy="75" r="10" fill="#fff"/><text x="100" y="30" text-anchor="middle" font-size="12" fill="#fff">هيونداي i10 - أسود</text></svg>
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Hyundai_i10_II_front_20140301.jpg/800px-Hyundai_i10_II_front_20140301.jpg" alt="هيونداي i10 أسود">
 </div>
 <div class="driver-info">
 <h3>يوسف حمداني</h3>
@@ -159,7 +159,7 @@ footer strong{color:#FFD700}
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="100" fill="#d0d0d0"/><path d="M40,70 L50,50 L150,50 L160,70 Z" fill="#b0b0b0" stroke="#333" stroke-width="2"/><circle cx="60" cy="75" r="10" fill="#333"/><circle cx="140" cy="75" r="10" fill="#333"/><text x="100" y="30" text-anchor="middle" font-size="12" fill="#333">داسيا لوغان - فضي</text></svg>
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dacia_Logan_II_front_20130605.jpg/800px-Dacia_Logan_II_front_20130605.jpg" alt="داسيا لوغان فضي">
 </div>
 <div class="driver-info">
 <h3>كريم مسعودي</h3>
@@ -172,7 +172,7 @@ footer strong{color:#FFD700}
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="100" fill="#f5f5f5"/><path d="M40,70 L50,50 L150,50 L160,70 Z" fill="#ffffff" stroke="#333" stroke-width="2"/><circle cx="60" cy="75" r="10" fill="#333"/><circle cx="140" cy="75" r="10" fill="#333"/><text x="100" y="30" text-anchor="middle" font-size="12" fill="#333">شيفروليه أفيو - أبيض</text></svg>
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Chevrolet_Aveo_T300_front_20120602.jpg/800px-Chevrolet_Aveo_T300_front_20120602.jpg" alt="شيفروليه أفيو أبيض">
 </div>
 <div class="driver-info">
 <h3>سمير بوعلام</h3>
@@ -185,7 +185,7 @@ footer strong{color:#FFD700}
 <div class="driver">
 <div class="driver-img">
 <span class="st">متاح</span>
-<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="100" fill="#ff4444"/><path d="M40,70 L50,50 L150,50 L160,70 Z" fill="#cc0000" stroke="#fff" stroke-width="2"/><circle cx="60" cy="75" r="10" fill="#fff"/><circle cx="140" cy="75" r="10" fill="#fff"/><text x="100" y="30" text-anchor="middle" font-size="12" fill="#fff">كيا ريو - أحمر</text></svg>
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Kia_Rio_IV_front_20170512.jpg/800px-Kia_Rio_IV_front_20170512.jpg" alt="كيا ريو أحمر">
 </div>
 <div class="driver-info">
 <h3>رضا خالدي</h3>
