@@ -8,353 +8,103 @@
 <title>تاكسي خنشلة | وصلني خنشلة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <style>
-:root {
-  --primary: #FFD700;
-  --primary-dark: #e6c200;
-  --bg-dark: #0a0a0a;
-  --bg-card: #1a1a1a;
-  --text-light: #ffffff;
-  --text-muted: #a0a0a0;
-  --success: #2ecc71;
-  --danger: #e74c3c;
-  --radius: 16px;
-  --shadow: 0 10px 30px rgba(0,0,0,0.3);
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-body { background: var(--bg-dark); color: var(--text-light); line-height: 1.6; overflow-x: hidden; }
-html { scroll-behavior: smooth; }
-
-.hero {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 40px 20px;
-  background: radial-gradient(ellipse at 50% 25%, #3a3000 0%, #0a0a0a 65%);
-  overflow: hidden;
-}
-
-#car3d {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  opacity: 0.3;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 800px;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(255,215,0,0.15);
-  border: 1px solid var(--primary);
-  color: var(--primary);
-  padding: 8px 20px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin-bottom: 25px;
-  backdrop-filter: blur(10px);
-}
-
-.hero h1 {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 900;
-  margin-bottom: 20px;
-  line-height: 1.2;
-}
-
-.hero h1 span { color: var(--primary); }
-
-.hero p {
-  font-size: 1.2rem;
-  color: var(--text-muted);
-  margin-bottom: 35px;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.hero-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
-
-.btn {
-  padding: 14px 32px;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 1.05rem;
-  transition: all 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.btn-primary { background: var(--primary); color: var(--bg-dark); }
-.btn-primary:hover { background: var(--primary-dark); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255,215,0,0.3); }
-.btn-outline { border: 2px solid var(--primary); color: var(--primary); background: transparent; }
-.btn-outline:hover { background: var(--primary); color: var(--bg-dark); }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 30px;
-  padding: 60px 20px;
-  background: var(--bg-card);
-  border-top: 1px solid rgba(255,215,0,0.2);
-  border-bottom: 1px solid rgba(255,215,0,0.2);
-}
-
-.stat-item { text-align: center; }
-.stat-item h3 { font-size: 2.5rem; font-weight: 900; color: var(--primary); margin-bottom: 5px; }
-.stat-item p { color: var(--text-muted); font-size: 0.95rem; }
-
-section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
-.section-header { text-align: center; margin-bottom: 60px; }
-.section-tag { color: var(--primary); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; display: block; }
-.section-header h2 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 900; margin-bottom: 15px; }
-.section-header p { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
-
-.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
-.feature-card {
-  background: var(--bg-card);
-  border: 1px solid rgba(255,255,255,0.05);
-  border-radius: var(--radius);
-  padding: 35px 25px;
-  text-align: center;
-  transition: all 0.3s ease;
-}
-.feature-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: var(--shadow); }
-.feature-icon {
-  width: 70px; height: 70px;
-  background: rgba(255,215,0,0.1);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 20px;
-  font-size: 1.8rem;
-  color: var(--primary);
-}
-.feature-card h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 12px; }
-.feature-card p { color: var(--text-muted); font-size: 0.95rem; }
-
-.drivers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-.driver-card {
-  background: var(--bg-card);
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.05);
-  transition: all 0.3s ease;
-}
-.driver-card:hover { transform: translateY(-8px); border-color: var(--primary); box-shadow: var(--shadow); }
-.driver-image {
-  height: 220px;
-  background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-.driver-image img { width: 100%; height: 100%; object-fit: cover; }
-.driver-status {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  z-index: 2;
-}
-.status-available { background: var(--success); color: white; }
-.status-busy { background: var(--danger); color: white; }
-.driver-info { padding: 25px; }
-.driver-info h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
-.driver-car { color: var(--text-muted); margin-bottom: 12px; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
-.driver-rating { color: var(--primary); margin-bottom: 20px; font-size: 0.95rem; }
-.driver-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--primary);
-  color: var(--bg-dark);
-  padding: 10px 24px;
-  border-radius: 25px;
-  text-decoration: none;
-  font-weight: 700;
-  transition: all 0.3s ease;
-}
-.driver-btn:hover { background: var(--primary-dark); transform: scale(1.05); }
-.driver-btn.disabled { background: #555; color: #aaa; cursor: not-allowed; }
-.driver-btn.disabled:hover { transform: none; }
-
-.steps-section { background: var(--bg-card); padding: 80px 20px; }
-.steps-container { max-width: 1200px; margin: 0 auto; }
-.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 50px; }
-.step-card {
-  background: var(--bg-dark);
-  border: 1px solid rgba(255,215,0,0.2);
-  border-radius: var(--radius);
-  padding: 40px 25px;
-  text-align: center;
-  position: relative;
-}
-.step-number {
-  position: absolute;
-  top: -20px;
-  right: 50%;
-  transform: translateX(50%);
-  width: 50px; height: 50px;
-  background: var(--primary);
-  color: var(--bg-dark);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 900;
-  font-size: 1.3rem;
-}
-.step-card h3 { margin: 20px 0 12px; font-size: 1.3rem; font-weight: 800; }
-.step-card p { color: var(--text-muted); }
-
-.booking-form {
-  background: var(--bg-card);
-  border: 1px solid rgba(255,215,0,0.2);
-  border-radius: var(--radius);
-  padding: 40px 30px;
-  max-width: 600px;
-  margin: 0 auto;
-}
-.form-group { margin-bottom: 20px; }
-.form-group label { display: block; margin-bottom: 10px; font-weight: 700; color: var(--primary); font-size: 0.95rem; }
-.form-group input, .form-group select {
-  width: 100%;
-  padding: 14px 18px;
-  background: var(--bg-dark);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 10px;
-  color: var(--text-light);
-  font-size: 1rem;
-  font-family: 'Cairo', sans-serif;
-  transition: border-color 0.3s;
-}
-.form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary); }
-.submit-btn {
-  width: 100%;
-  background: var(--primary);
-  color: var(--bg-dark);
-  padding: 16px;
-  border: none;
-  border-radius: 50px;
-  font-size: 1.1rem;
-  font-weight: 800;
-  cursor: pointer;
-  font-family: 'Cairo', sans-serif;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-.submit-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
-
-.qr-section {
-  background: linear-gradient(135deg, rgba(255,215,0,0.05), rgba(255,165,0,0.05));
-  border: 1px solid rgba(255,215,0,0.2);
-  border-radius: var(--radius);
-  padding: 50px 30px;
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto;
-}
-.qr-section h2 { font-size: 1.8rem; font-weight: 900; margin-bottom: 15px; }
-.qr-section h2 span { color: var(--primary); }
-.qr-section > p { color: var(--text-muted); margin-bottom: 30px; }
-.qr-frame { background: white; padding: 15px; border-radius: 15px; display: inline-block; }
-.qr-frame img { width: 200px; height: 200px; display: block; }
-.qr-note { color: var(--primary); font-weight: 700; margin-top: 20px; }
-
-.contact-section {
-  background: linear-gradient(135deg, var(--primary), #FFA500);
-  border-radius: var(--radius);
-  padding: 60px 30px;
-  text-align: center;
-  color: var(--bg-dark);
-  max-width: 1100px;
-  margin: 0 auto;
-}
-.contact-section h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900; margin-bottom: 15px; }
-.contact-section p { font-size: 1.1rem; margin-bottom: 30px; }
-.contact-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
-.contact-btn {
-  background: var(--bg-dark);
-  color: var(--primary);
-  padding: 14px 30px;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  transition: all 0.3s ease;
-}
-.contact-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
-
-footer { background: var(--bg-card); border-top: 1px solid rgba(255,215,0,0.2); text-align: center; padding: 30px 20px; color: var(--text-muted); }
-footer strong { color: var(--primary); }
-
-.wa-float {
-  position: fixed;
-  bottom: 20px;
-  left: 20px;
-  width: 60px;
-  height: 60px;
-  background: #25D366;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 30px;
-  text-decoration: none;
-  z-index: 999;
-  box-shadow: 0 5px 20px rgba(37,211,102,0.5);
-  animation: bp 2s infinite;
-}
-@keyframes bp {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
-  50% { box-shadow: 0 0 0 18px rgba(37,211,102,0); }
-}
-
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-
-@media (max-width: 768px) {
-  .stats { gap: 25px; }
-  .stat-item h3 { font-size: 2.2rem; }
-  section { padding: 60px 15px; }
-}
+:root{--primary:#FFD700;--primary-dark:#e6c200;--bg-dark:#0a0a0a;--bg-card:#1a1a1a;--text-light:#fff;--text-muted:#a0a0a0;--success:#2ecc71;--danger:#e74c3c;--radius:16px;--shadow:0 10px 30px rgba(0,0,0,.3)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:var(--bg-dark);color:var(--text-light);line-height:1.6;overflow-x:hidden}
+html{scroll-behavior:smooth}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;background:radial-gradient(ellipse at 50% 25%,#3a3000 0%,#0a0a0a 65%);overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('1796737897296.jpg') center bottom/cover no-repeat;opacity:.35;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,.4),rgba(10,10,10,.9));z-index:1}
+.hero-content{position:relative;z-index:2;max-width:800px}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,215,0,.15);border:1px solid var(--primary);color:var(--primary);padding:8px 20px;border-radius:50px;font-weight:700;font-size:.95rem;margin-bottom:25px;backdrop-filter:blur(10px)}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;margin-bottom:20px;line-height:1.2;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.hero h1 span{color:var(--primary)}
+.hero p{font-size:1.2rem;color:#ddd;margin-bottom:35px;max-width:600px;margin-left:auto;margin-right:auto;text-shadow:0 2px 15px rgba(0,0,0,.8)}
+.hero-btns{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+.btn{padding:14px 32px;border-radius:50px;text-decoration:none;font-weight:700;font-size:1.05rem;transition:all .3s ease;display:inline-flex;align-items:center;gap:10px}
+.btn-primary{background:var(--primary);color:var(--bg-dark);box-shadow:0 8px 30px rgba(255,215,0,.4)}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-3px);box-shadow:0 12px 40px rgba(255,215,0,.6)}
+.btn-outline{border:2px solid var(--primary);color:var(--primary);background:rgba(0,0,0,.4)}
+.btn-outline:hover{background:var(--primary);color:var(--bg-dark)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px;padding:60px 20px;background:var(--bg-card);border-top:1px solid rgba(255,215,0,.2);border-bottom:1px solid rgba(255,215,0,.2)}
+.stat-item{text-align:center}
+.stat-item h3{font-size:2.5rem;font-weight:900;color:var(--primary);margin-bottom:5px}
+.stat-item p{color:var(--text-muted);font-size:.95rem}
+section{padding:80px 20px;max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:60px}
+.section-tag{color:var(--primary);font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;display:block}
+.section-header h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:900;margin-bottom:15px}
+.section-header p{color:var(--text-muted);max-width:600px;margin:0 auto}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+.feature-card{background:var(--bg-card);border:1px solid rgba(255,255,255,.05);border-radius:var(--radius);padding:35px 25px;text-align:center;transition:all .3s ease}
+.feature-card:hover{transform:translateY(-10px);border-color:var(--primary);box-shadow:var(--shadow)}
+.feature-icon{width:70px;height:70px;background:rgba(255,215,0,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.8rem;color:var(--primary)}
+.feature-card h3{font-size:1.3rem;font-weight:800;margin-bottom:12px}
+.feature-card p{color:var(--text-muted);font-size:.95rem}
+.drivers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px}
+.driver-card{background:var(--bg-card);border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.05);transition:all .3s ease}
+.driver-card:hover{transform:translateY(-8px);border-color:var(--primary);box-shadow:var(--shadow)}
+.driver-image{height:220px;background:linear-gradient(135deg,#2a2a2a,#1a1a1a);position:relative;overflow:hidden}
+.driver-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.driver-card:hover .driver-image img{transform:scale(1.08)}
+.driver-status{position:absolute;top:15px;right:15px;padding:6px 16px;border-radius:20px;font-size:.85rem;font-weight:700;z-index:2}
+.status-available{background:var(--success);color:#fff}
+.status-busy{background:var(--danger);color:#fff}
+.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#2a2a2a,#1a1a1a)}
+.ph i{font-size:3.5rem;color:rgba(255,215,0,.35)}
+.ph span{color:var(--text-muted);font-weight:700;font-size:1rem}
+.ph small{color:#555;font-size:.8rem}
+.driver-info{padding:25px}
+.driver-info h3{font-size:1.3rem;font-weight:800;margin-bottom:8px}
+.driver-car{color:var(--text-muted);margin-bottom:12px;font-size:.95rem;display:flex;align-items:center;gap:8px}
+.driver-rating{color:var(--primary);margin-bottom:20px;font-size:.95rem}
+.driver-btn{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:var(--bg-dark);padding:10px 24px;border-radius:25px;text-decoration:none;font-weight:700;transition:all .3s ease}
+.driver-btn:hover{background:var(--primary-dark);transform:scale(1.05)}
+.driver-btn.disabled{background:#555;color:#aaa;cursor:not-allowed}
+.driver-btn.disabled:hover{transform:none}
+.steps-section{background:var(--bg-card);padding:80px 20px}
+.steps-container{max-width:1200px;margin:0 auto}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;margin-top:50px}
+.step-card{background:var(--bg-dark);border:1px solid rgba(255,215,0,.2);border-radius:var(--radius);padding:40px 25px;text-align:center;position:relative}
+.step-number{position:absolute;top:-20px;right:50%;transform:translateX(50%);width:50px;height:50px;background:var(--primary);color:var(--bg-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem}
+.step-card h3{margin:20px 0 12px;font-size:1.3rem;font-weight:800}
+.step-card p{color:var(--text-muted)}
+.booking-form{background:var(--bg-card);border:1px solid rgba(255,215,0,.2);border-radius:var(--radius);padding:40px 30px;max-width:600px;margin:0 auto}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;margin-bottom:10px;font-weight:700;color:var(--primary);font-size:.95rem}
+.form-group input,.form-group select{width:100%;padding:14px 18px;background:var(--bg-dark);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:var(--text-light);font-size:1rem;font-family:'Cairo',sans-serif;transition:border-color .3s}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--primary)}
+.submit-btn{width:100%;background:var(--primary);color:var(--bg-dark);padding:16px;border:none;border-radius:50px;font-size:1.1rem;font-weight:800;cursor:pointer;font-family:'Cairo',sans-serif;transition:all .3s ease;display:flex;align-items:center;justify-content:center;gap:10px}
+.submit-btn:hover{background:var(--primary-dark);transform:translateY(-2px)}
+.qr-section{background:linear-gradient(135deg,rgba(255,215,0,.05),rgba(255,165,0,.05));border:1px solid rgba(255,215,0,.2);border-radius:var(--radius);padding:50px 30px;text-align:center;max-width:600px;margin:0 auto}
+.qr-section h2{font-size:1.8rem;font-weight:900;margin-bottom:15px}
+.qr-section h2 span{color:var(--primary)}
+.qr-section>p{color:var(--text-muted);margin-bottom:30px}
+.qr-frame{background:#fff;padding:15px;border-radius:15px;display:inline-block;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.qr-frame img{width:200px;height:200px;display:block}
+.qr-note{color:var(--primary);font-weight:700;margin-top:20px}
+.contact-section{background:linear-gradient(135deg,var(--primary),#FFA500);border-radius:var(--radius);padding:60px 30px;text-align:center;color:var(--bg-dark);max-width:1100px;margin:0 auto}
+.contact-section h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;margin-bottom:15px}
+.contact-section p{font-size:1.1rem;margin-bottom:30px}
+.contact-btns{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+.contact-btn{background:var(--bg-dark);color:var(--primary);padding:14px 30px;border-radius:50px;text-decoration:none;font-weight:800;display:inline-flex;align-items:center;gap:10px;transition:all .3s ease}
+.contact-btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,.3)}
+footer{background:var(--bg-card);border-top:1px solid rgba(255,215,0,.2);text-align:center;padding:30px 20px;color:var(--text-muted)}
+footer strong{color:var(--primary)}
+.wa-float{position:fixed;bottom:20px;left:20px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;text-decoration:none;z-index:999;box-shadow:0 5px 20px rgba(37,211,102,.5);animation:bp 2s infinite}
+@keyframes bp{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:768px){.stats{gap:25px}.stat-item h3{font-size:2.2rem}section{padding:60px 15px}}
 </style>
 </head>
 <body>
 
 <div class="hero">
-<canvas id="car3d"></canvas>
+<div class="hero-bg"></div>
 <div class="hero-content">
 <div class="hero-badge">🚕 أسرع خدمة تاكسي في خنشلة</div>
 <h1>وصلني <span>خنشلة</span></h1>
@@ -380,36 +130,12 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 <p>نقدم لك أفضل خدمة نقل في المدينة</p>
 </div>
 <div class="features-grid">
-<div class="feature-card">
-<div class="feature-icon"><i class="fas fa-bolt"></i></div>
-<h3>سرعة الاستجابة</h3>
-<p>سائق يصلك خلال 5 دقائق</p>
-</div>
-<div class="feature-card">
-<div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
-<h3>أمان كامل</h3>
-<p>سائقون محترفون ومرخصون</p>
-</div>
-<div class="feature-card">
-<div class="feature-icon"><i class="fas fa-money-bill-wave"></i></div>
-<h3>أسعار مناسبة</h3>
-<p>تعرفة واضحة بدون مفاجآت</p>
-</div>
-<div class="feature-card">
-<div class="feature-icon"><i class="fas fa-clock"></i></div>
-<h3>24/7</h3>
-<p>خدمة متواصلة ليلاً ونهاراً</p>
-</div>
-<div class="feature-card">
-<div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
-<h3>تغطية شاملة</h3>
-<p>نوصلك لأي مكان في خنشلة</p>
-</div>
-<div class="feature-card">
-<div class="feature-icon"><i class="fas fa-phone-alt"></i></div>
-<h3>اتصال مباشر</h3>
-<p>تواصل مع السائق مباشرة</p>
-</div>
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-bolt"></i></div><h3>سرعة الاستجابة</h3><p>سائق يصلك خلال 5 دقائق</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><h3>أمان كامل</h3><p>سائقون محترفون ومرخصون</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-money-bill-wave"></i></div><h3>أسعار مناسبة</h3><p>تعرفة واضحة بدون مفاجآت</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-clock"></i></div><h3>24/7</h3><p>خدمة متواصلة ليلاً ونهاراً</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div><h3>تغطية شاملة</h3><p>نوصلك لأي مكان في خنشلة</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-phone-alt"></i></div><h3>اتصال مباشر</h3><p>تواصل مع السائق مباشرة</p></div>
 </div>
 </section>
 
@@ -424,7 +150,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 <div class="driver-card">
 <div class="driver-image">
 <span class="driver-status status-available">متاح</span>
-<img loading="lazy" decoding="async" src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg?auto=compress&cs=tinysrgb&w=600" alt="رينو سيمبول أبيض">
+<img loading="lazy" decoding="async" src="symbole.jpeg" alt="رينو سيمبول أبيض">
 </div>
 <div class="driver-info">
 <h3>أحمد بن علي</h3>
@@ -437,7 +163,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 <div class="driver-card">
 <div class="driver-image">
 <span class="driver-status status-available">متاح</span>
-<img loading="lazy" decoding="async" src="https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg?auto=compress&cs=tinysrgb&w=600" alt="بيجو 301 رمادي">
+<img loading="lazy" decoding="async" src="301 .jpg" alt="بيجو 301 رمادي">
 </div>
 <div class="driver-info">
 <h3>محمد بوزيان</h3>
@@ -450,7 +176,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 <div class="driver-card">
 <div class="driver-image">
 <span class="driver-status status-busy">مشغول</span>
-<img loading="lazy" decoding="async" src="https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg?auto=compress&cs=tinysrgb&w=600" alt="هيونداي i10 أسود">
+<div class="ph"><i class="fas fa-car-side"></i><span>هيونداي i10</span><small>الصورة قريباً</small></div>
 </div>
 <div class="driver-info">
 <h3>يوسف حمداني</h3>
@@ -463,7 +189,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 <div class="driver-card">
 <div class="driver-image">
 <span class="driver-status status-available">متاح</span>
-<img loading="lazy" decoding="async" src="https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=600" alt="داسيا لوغان فضي">
+<div class="ph"><i class="fas fa-car-side"></i><span>داسيا لوغان</span><small>الصورة قريباً</small></div>
 </div>
 <div class="driver-info">
 <h3>كريم مسعودي</h3>
@@ -476,7 +202,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 <div class="driver-card">
 <div class="driver-image">
 <span class="driver-status status-available">متاح</span>
-<img loading="lazy" decoding="async" src="https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=600" alt="شيفروليه أفيو أبيض">
+<img loading="lazy" decoding="async" src="aveo.jpg" alt="شيفروليه أفيو أبيض">
 </div>
 <div class="driver-info">
 <h3>سمير بوعلام</h3>
@@ -489,7 +215,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 <div class="driver-card">
 <div class="driver-image">
 <span class="driver-status status-available">متاح</span>
-<img loading="lazy" decoding="async" src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=600" alt="كيا ريو أحمر">
+<div class="ph"><i class="fas fa-car-side"></i><span>كيا ريو</span><small>الصورة قريباً</small></div>
 </div>
 <div class="driver-info">
 <h3>رضا خالدي</h3>
@@ -510,21 +236,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 <p>احصل على سائق في دقائق</p>
 </div>
 <div class="steps-grid">
-<div class="step-card">
-<div class="step-number">1</div>
-<h3>اختر سائقاً</h3>
-<p>تصفح قائمة السائقين المتاحين</p>
-</div>
-<div class="step-card">
-<div class="step-number">2</div>
-<h3>اتصل مباشرة</h3>
-<p>اضغط على زر الاتصال</p>
-</div>
-<div class="step-card">
-<div class="step-number">3</div>
-<h3>استمتع بالرحلة</h3>
-<p>السائق يصلك خلال دقائق</p>
-</div>
+<div class="step-card"><div class="step-number">1</div><h3>اختر سائقاً</h3><p>تصفح قائمة السائقين المتاحين</p></div>
+<div class="step-card"><div class="step-number">2</div><h3>اتصل مباشرة</h3><p>اضغط على زر الاتصال</p></div>
+<div class="step-card"><div class="step-number">3</div><h3>استمتع بالرحلة</h3><p>السائق يصلك خلال دقائق</p></div>
 </div>
 </div>
 </div>
@@ -536,94 +250,12 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 <p>املأ النموذج وسنؤكد حجزك عبر واتساب</p>
 </div>
 <div class="booking-form">
-<div class="form-group">
-<label for="n">👤 الاسم الكامل</label>
-<input type="text" id="n" autocomplete="name" placeholder="أدخل اسمك">
-</div>
-<div class="form-group">
-<label for="p">📱 رقم الهاتف</label>
-<input type="tel" id="p" inputmode="tel" autocomplete="tel" placeholder="0551234567">
-</div>
-<div class="form-group">
-<label for="pk">📍 نقطة الانطلاق</label>
-<input type="text" id="pk" placeholder="من أين؟">
-</div>
-<div class="form-group">
-<label for="dr">🏁 الوجهة</label>
-<input type="text" id="dr" placeholder="إلى أين؟">
-</div>
-<div class="form-group">
-<label for="wilaya">🗺️ الولاية</label>
-<select id="wilaya">
-<option value="">اختر الولاية</option>
-<option value="01 - أدرار">01 - أدرار</option>
-<option value="02 - الشلف">02 - الشلف</option>
-<option value="03 - الأغواط">03 - الأغواط</option>
-<option value="04 - أم البواقي">04 - أم البواقي</option>
-<option value="05 - باتنة">05 - باتنة</option>
-<option value="06 - بجاية">06 - بجاية</option>
-<option value="07 - بسكرة">07 - بسكرة</option>
-<option value="08 - بشار">08 - بشار</option>
-<option value="09 - البليدة">09 - البليدة</option>
-<option value="10 - البويرة">10 - البويرة</option>
-<option value="11 - تمنراست">11 - تمنراست</option>
-<option value="12 - تبسة">12 - تبسة</option>
-<option value="13 - تلمسان">13 - تلمسان</option>
-<option value="14 - تيارت">14 - تيارت</option>
-<option value="15 - تيزي وزو">15 - تيزي وزو</option>
-<option value="16 - الجزائر">16 - الجزائر</option>
-<option value="17 - الجلفة">17 - الجلفة</option>
-<option value="18 - جيجل">18 - جيجل</option>
-<option value="19 - سطيف">19 - سطيف</option>
-<option value="20 - سعيدة">20 - سعيدة</option>
-<option value="21 - سكيكدة">21 - سكيكدة</option>
-<option value="22 - سيدي بلعباس">22 - سيدي بلعباس</option>
-<option value="23 - عنابة">23 - عنابة</option>
-<option value="24 - قالمة">24 - قالمة</option>
-<option value="25 - قسنطينة">25 - قسنطينة</option>
-<option value="26 - المدية">26 - المدية</option>
-<option value="27 - مستغانم">27 - مستغانم</option>
-<option value="28 - المسيلة">28 - المسيلة</option>
-<option value="29 - معسكر">29 - معسكر</option>
-<option value="30 - ورقلة">30 - ورقلة</option>
-<option value="31 - وهران">31 - وهران</option>
-<option value="32 - البيض">32 - البيض</option>
-<option value="33 - إيليزي">33 - إيليزي</option>
-<option value="34 - برج بوعريريج">34 - برج بوعريريج</option>
-<option value="35 - بومرداس">35 - بومرداس</option>
-<option value="36 - الطارف">36 - الطارف</option>
-<option value="37 - تندوف">37 - تندوف</option>
-<option value="38 - تيسمسيلت">38 - تيسمسيلت</option>
-<option value="39 - الوادي">39 - الوادي</option>
-<option value="40 - خنشلة" selected>40 - خنشلة</option>
-<option value="41 - سوق أهراس">41 - سوق أهراس</option>
-<option value="42 - تيبازة">42 - تيبازة</option>
-<option value="43 - ميلة">43 - ميلة</option>
-<option value="44 - عين الدفلى">44 - عين الدفلى</option>
-<option value="45 - النعامة">45 - النعامة</option>
-<option value="46 - عين تموشنت">46 - عين تموشنت</option>
-<option value="47 - غرداية">47 - غرداية</option>
-<option value="48 - غليزان">48 - غليزان</option>
-<option value="49 - تيميمون">49 - تيميمون</option>
-<option value="50 - برج باجي مختار">50 - برج باجي مختار</option>
-<option value="51 - أولاد جلال">51 - أولاد جلال</option>
-<option value="52 - بني عباس">52 - بني عباس</option>
-<option value="53 - إن صالح">53 - إن صالح</option>
-<option value="54 - إن قزام">54 - إن قزام</option>
-<option value="55 - تقرت">55 - تقرت</option>
-<option value="56 - جانت">56 - جانت</option>
-<option value="57 - المغير">57 - المغير</option>
-<option value="58 - المنيعة">58 - المنيعة</option>
-</select>
-</div>
-<div class="form-group">
-<label for="d">📅 التاريخ</label>
-<input type="date" id="d">
-</div>
-<div class="form-group">
-<label for="t">🕐 الوقت</label>
-<input type="time" id="t">
-</div>
+<div class="form-group"><label for="n">👤 الاسم الكامل</label><input type="text" id="n" autocomplete="name" placeholder="أدخل اسمك"></div>
+<div class="form-group"><label for="p">📱 رقم الهاتف</label><input type="tel" id="p" inputmode="tel" autocomplete="tel" placeholder="0551234567"></div>
+<div class="form-group"><label for="pk">📍 نقطة الانطلاق</label><input type="text" id="pk" placeholder="من أين؟"></div>
+<div class="form-group"><label for="dr">🏁 الوجهة</label><input type="text" id="dr" placeholder="إلى أين؟"></div>
+<div class="form-group"><label for="d">📅 التاريخ</label><input type="date" id="d"></div>
+<div class="form-group"><label for="t">🕐 الوقت</label><input type="time" id="t"></div>
 <button class="submit-btn" onclick="send()"><i class="fab fa-whatsapp"></i> تأكيد الحجز عبر واتساب</button>
 </div>
 </section>
@@ -650,112 +282,34 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 
 <footer>
 <p>© <span id="y">2026</span> <strong>تاكسي خنشلة - وصلني خنشلة</strong> - جميع الحقوق محفوظة</p>
-<p style="margin-top:10px;font-size:0.9rem">📞 0551 837 779 | 📍 خنشلة، الجزائر</p>
+<p style="margin-top:10px;font-size:.9rem">📞 0551 837 779 | 📍 خنشلة، الجزائر</p>
 </footer>
 
 <a href="https://wa.me/213551837779?text=مرحباً،%20أحتاج%20تاكسي" class="wa-float" aria-label="واتساب">💬</a>
 
 <script>
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('car3d'), alpha: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(window.devicePixelRatio);
-
-const carGroup = new THREE.Group();
-
-const bodyGeometry = new THREE.BoxGeometry(2, 0.5, 1);
-const bodyMaterial = new THREE.MeshPhongMaterial({ color: 0xFFD700 });
-const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
-carGroup.add(body);
-
-const topGeometry = new THREE.BoxGeometry(1.2, 0.4, 0.9);
-const topMaterial = new THREE.MeshPhongMaterial({ color: 0xFFD700 });
-const top = new THREE.Mesh(topGeometry, topMaterial);
-top.position.y = 0.45;
-carGroup.add(top);
-
-const wheelGeometry = new THREE.CylinderGeometry(0.2, 0.2, 0.1, 32);
-const wheelMaterial = new THREE.MeshPhongMaterial({ color: 0x333333 });
-const positions = [[-0.7, -0.25, 0.5], [0.7, -0.25, 0.5], [-0.7, -0.25, -0.5], [0.7, -0.25, -0.5]];
-positions.forEach(pos => {
-  const wheel = new THREE.Mesh(wheelGeometry, wheelMaterial);
-  wheel.rotation.x = Math.PI / 2;
-  wheel.position.set(...pos);
-  carGroup.add(wheel);
-});
-
-scene.add(carGroup);
-
-const light = new THREE.DirectionalLight(0xffffff, 1);
-light.position.set(5, 5, 5);
-scene.add(light);
-const ambientLight = new THREE.AmbientLight(0x404040);
-scene.add(ambientLight);
-
-camera.position.z = 5;
-
-function animate() {
-  requestAnimationFrame(animate);
-  carGroup.rotation.y += 0.01;
-  carGroup.position.y = Math.sin(Date.now() * 0.001) * 0.2;
-  renderer.render(scene, camera);
-}
-animate();
-
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
 gsap.registerPlugin(ScrollTrigger);
-
-gsap.from('.hero-badge', { opacity: 0, y: 30, duration: 1, delay: 0.5 });
-gsap.from('.hero h1', { opacity: 0, y: 50, duration: 1, delay: 0.7 });
-gsap.from('.hero p', { opacity: 0, y: 30, duration: 1, delay: 0.9 });
-gsap.from('.hero-btns', { opacity: 0, y: 30, duration: 1, delay: 1.1 });
-
-gsap.from('.stat-item', {
-  scrollTrigger: { trigger: '.stats', start: 'top 80%' },
-  opacity: 0, y: 50, duration: 0.8, stagger: 0.2
-});
-
-gsap.from('.feature-card', {
-  scrollTrigger: { trigger: '.features-grid', start: 'top 80%' },
-  opacity: 0, y: 50, duration: 0.8, stagger: 0.15
-});
-
-gsap.from('.driver-card', {
-  scrollTrigger: { trigger: '.drivers-grid', start: 'top 80%' },
-  opacity: 0, y: 50, duration: 0.8, stagger: 0.2
-});
-
-gsap.from('.step-card', {
-  scrollTrigger: { trigger: '.steps-grid', start: 'top 80%' },
-  opacity: 0, y: 50, duration: 0.8, stagger: 0.2
-});
-
-function send() {
-  var n = document.getElementById('n').value;
-  var p = document.getElementById('p').value;
-  var pk = document.getElementById('pk').value;
-  var dr = document.getElementById('dr').value;
-  var w = document.getElementById('wilaya').value;
-  var d = document.getElementById('d').value;
-  var t = document.getElementById('t').value;
-  
-  if (!n || !p || !pk || !dr || !w || !d || !t) {
-    alert('⚠️ يرجى ملء جميع الحقول!');
-    return;
-  }
-  
-  var msg = encodeURIComponent('مرحباً، أريد حجز رحلة تاكسي:\n👤 ' + n + '\n📱 ' + p + '\n📍 من: ' + pk + '\n🏁 إلى: ' + dr + '\n🗺️ الولاية: ' + w + '\n📅 ' + d + '\n⏰ ' + t);
-  window.open('https://wa.me/213551837779?text=' + msg, '_blank', 'noopener');
+gsap.from('.hero-badge',{opacity:0,y:30,duration:1,delay:.5});
+gsap.from('.hero h1',{opacity:0,y:50,duration:1,delay:.7});
+gsap.from('.hero p',{opacity:0,y:30,duration:1,delay:.9});
+gsap.from('.hero-btns',{opacity:0,y:30,duration:1,delay:1.1});
+gsap.from('.stat-item',{scrollTrigger:{trigger:'.stats',start:'top 80%'},opacity:0,y:50,duration:.8,stagger:.2});
+gsap.from('.feature-card',{scrollTrigger:{trigger:'.features-grid',start:'top 80%'},opacity:0,y:50,duration:.8,stagger:.15});
+gsap.from('.driver-card',{scrollTrigger:{trigger:'.drivers-grid',start:'top 80%'},opacity:0,y:50,duration:.8,stagger:.2});
+gsap.from('.step-card',{scrollTrigger:{trigger:'.steps-grid',start:'top 80%'},opacity:0,y:50,duration:.8,stagger:.2});
+function send(){
+var n=document.getElementById('n').value;
+var p=document.getElementById('p').value;
+var pk=document.getElementById('pk').value;
+var dr=document.getElementById('dr').value;
+var d=document.getElementById('d').value;
+var t=document.getElementById('t').value;
+if(!n||!p||!pk||!dr||!d||!t){alert('⚠️ يرجى ملء جميع الحقول!');return;}
+var msg=encodeURIComponent('مرحباً، أريد حجز رحلة تاكسي:\n👤 '+n+'\n📱 '+p+'\n📍 من: '+pk+'\n🏁 إلى: '+dr+'\n📅 '+d+'\n⏰ '+t);
+window.open('https://wa.me/213551837779?text='+msg,'_blank','noopener');
 }
-
-document.getElementById('y').textContent = new Date().getFullYear();
-document.getElementById('d').min = new Date().toISOString().split('T')[0];
+document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('d').min=new Date().toISOString().split('T')[0];
 </script>
 
 </body>
