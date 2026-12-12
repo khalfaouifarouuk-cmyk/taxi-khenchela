@@ -21,31 +21,21 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
-        /* مساحة كبيرة في الأسفل باش القائمة السفلية ما تغطيش المحتوى */
-        body { background: var(--dark); color: var(--text); min-height: 100vh; overflow-x: hidden; padding-bottom: 100px; }
+        body { background: var(--dark); color: var(--text); min-height: 100vh; overflow-x: hidden; padding-bottom: 90px; }
 
-        /* 1. الواجهة الرئيسية (Hero) */
-        .hero-section {
-            height: 38vh;
-            background: url('hero.jpg') center/cover no-repeat;
-            border-bottom-left-radius: 30px;
-            border-bottom-right-radius: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
+        /* --- الصفحات (Tab Content) --- */
+        .tab-content { display: none; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* 2. لوحة الحجز */
-        .booking-panel {
-            background: var(--surface);
-            border-top-left-radius: 30px; border-top-right-radius: 30px;
-            padding: 25px 20px; margin-top: -25px; position: relative; z-index: 10;
-        }
+        /* --- الصفحة الرئيسية --- */
+        .hero-section { height: 38vh; background: url('hero.jpg') center/cover no-repeat; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .booking-panel { background: var(--surface); border-top-left-radius: 30px; border-top-right-radius: 30px; padding: 25px 20px; margin-top: -25px; position: relative; z-index: 10; }
         .title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
         .title-row h2 { font-size: 20px; font-weight: 700; }
         .title-row span { font-size: 13px; color: var(--primary); font-weight: 600; }
-
         .route-inputs { background: var(--dark); border-radius: 18px; padding: 5px; position: relative; border: 1px solid rgba(255,255,255,0.05); }
         .route-line { position: absolute; top: 30px; right: 28px; bottom: 30px; width: 2px; background: dashed rgba(255,255,255,0.2); z-index: 1; }
-        
         .input-box { display: flex; align-items: center; padding: 15px 15px 15px 20px; position: relative; z-index: 2; }
         .input-box:first-child { border-bottom: 1px solid rgba(255,255,255,0.05); }
         .input-box .icon { width: 10px; height: 10px; border-radius: 50%; margin-left: 15px; border: 2px solid #fff; }
@@ -53,44 +43,25 @@
         .input-box .icon.end { border-color: var(--primary); border-radius: 2px; }
         .input-box input { background: transparent; border: none; outline: none; color: var(--text); font-size: 15px; width: 100%; font-family: inherit; font-weight: 600; }
         .input-box input::placeholder { color: var(--text-muted); font-weight: 400; }
-
-        .btn-book {
-            width: 100%; background: var(--primary); color: #000; border: none; padding: 16px;
-            border-radius: 18px; font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer;
-            display: flex; justify-content: center; align-items: center; margin-top: 20px;
-            box-shadow: 0 10px 20px rgba(255, 193, 7, 0.2); transition: 0.2s;
-        }
+        .btn-book { width: 100%; background: var(--primary); color: #000; border: none; padding: 16px; border-radius: 18px; font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer; display: flex; justify-content: center; align-items: center; margin-top: 20px; box-shadow: 0 10px 20px rgba(255, 193, 7, 0.2); transition: 0.2s; }
         .btn-book:active { transform: scale(0.98); }
-
-        /* 3. قسم السائقين */
         .drivers-section { padding: 10px 20px 30px 20px; background: var(--dark); }
         .section-title { font-size: 20px; font-weight: 700; margin-bottom: 5px; }
         .section-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
-
         .drivers-grid { display: flex; flex-direction: column; gap: 15px; }
-        
-        .driver-card {
-            background: var(--surface); border-radius: 20px; padding: 15px;
-            display: flex; align-items: center; gap: 15px;
-            border: 1px solid rgba(255,255,255,0.05); transition: 0.3s;
-        }
+        .driver-card { background: var(--surface); border-radius: 20px; padding: 15px; display: flex; align-items: center; gap: 15px; border: 1px solid rgba(255,255,255,0.05); transition: 0.3s; }
         .driver-card:hover { border-color: rgba(255, 193, 7, 0.3); }
-
         .car-image { width: 85px; height: 65px; background: #333; border-radius: 12px; object-fit: cover; }
-
         .driver-info { flex: 1; }
         .driver-name { font-size: 16px; font-weight: 700; margin-bottom: 3px; display: flex; align-items: center; gap: 5px; }
         .driver-name svg { width: 16px; height: 16px; fill: var(--primary); }
         .driver-car { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
         .driver-meta { display: flex; gap: 10px; font-size: 12px; color: #ccc; align-items: center; }
         .driver-meta svg { width: 14px; height: 14px; fill: var(--primary); margin-left: 3px; }
-
         .status-indicator { padding: 5px 12px; border-radius: 30px; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
         .status-indicator.online { background: rgba(37, 211, 102, 0.15); color: var(--green); }
         .status-indicator.busy { background: rgba(255, 107, 107, 0.15); color: var(--red); }
         .status-indicator .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-
-        /* 4. قسم التواصل */
         .contact-section { padding: 40px 20px 20px; background: #0a0a0a; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
         .contact-title { font-size: 18px; font-weight: 700; margin-bottom: 20px; color: var(--text); }
         .social-links { display: flex; justify-content: center; gap: 15px; }
@@ -99,119 +70,156 @@
         .social-btn svg { width: 24px; height: 24px; fill: #fff; transition: 0.3s; }
         .social-btn:hover svg { fill: #000; }
 
-        /* 5. القائمة السفلية */
-        .bottom-nav {
-            position: fixed; bottom: 0; left: 0; right: 0;
-            background: var(--surface); border-top: 1px solid rgba(255,255,255,0.05);
-            display: flex; justify-content: space-around; padding: 10px 0 15px; z-index: 100;
-        }
-        .nav-item { text-align: center; color: var(--text-muted); font-size: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: 0.3s; }
+        /* --- صفحات فارغة (سجل وحسابي) --- */
+        .empty-page { padding: 80px 20px; text-align: center; min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .empty-icon { font-size: 60px; margin-bottom: 20px; }
+        .empty-page h2 { font-size: 24px; margin-bottom: 10px; }
+        .empty-page p { color: var(--text-muted); font-size: 15px; }
+
+        /* --- القائمة السفلية --- */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-around; padding: 10px 0 15px; z-index: 100; }
+        .nav-item { text-align: center; color: var(--text-muted); font-size: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: 0.3s; width: 33%; }
         .nav-item.active { color: var(--primary); }
         .nav-item svg { width: 24px; height: 24px; fill: currentColor; }
     </style>
 </head>
 <body>
 
-    <div class="hero-section"></div>
-
-    <div class="booking-panel">
-        <div class="title-row">
-            <h2>وين راك حاب تروح؟</h2>
-            <span>تسعيرة تقديرية</span>
+    <!-- ================= الصفحة 1: الرئيسية ================= -->
+    <div id="tab-home" class="tab-content active">
+        <div class="hero-section"></div>
+        <div class="booking-panel">
+            <div class="title-row">
+                <h2>وين راك حاب تروح؟</h2>
+                <span>تسعيرة تقديرية</span>
+            </div>
+            <div class="route-inputs">
+                <div class="route-line"></div>
+                <div class="input-box">
+                    <div class="icon start"></div>
+                    <input type="text" value="موقعي الحالي (خنشلة)" readonly>
+                </div>
+                <div class="input-box">
+                    <div class="icon end"></div>
+                    <input type="text" id="destination" placeholder="اكتب وجهتك هنا..." required>
+                </div>
+            </div>
+            <button class="btn-book" onclick="requestTaxi()">اطلب السائق الآن</button>
         </div>
 
-        <div class="route-inputs">
-            <div class="route-line"></div>
-            <div class="input-box">
-                <div class="icon start"></div>
-                <input type="text" value="موقعي الحالي (خنشلة)" readonly>
-            </div>
-            <div class="input-box">
-                <div class="icon end"></div>
-                <input type="text" id="destination" placeholder="اكتب وجهتك هنا..." required>
+        <div class="drivers-section">
+            <h2 class="section-title">السائقين المتوفرين</h2>
+            <p class="section-subtitle">سيارات حديثة وسائقين معتمدين</p>
+            <div class="drivers-grid">
+                <div class="driver-card">
+                    <img src="aveo.jpg" alt="Aveo" class="car-image">
+                    <div class="driver-info">
+                        <div class="driver-name">أحمد ب. <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
+                        <div class="driver-car">شيفروليه أفيو - أبيض</div>
+                        <div class="driver-meta">
+                            <span>4.9 <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                            <span>2019 <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="status-indicator online"><div class="dot"></div> متاح</div>
+                </div>
+                <div class="driver-card">
+                    <img src="chevroli .jpg" alt="Symbol" class="car-image">
+                    <div class="driver-info">
+                        <div class="driver-name">ياسين م. <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
+                        <div class="driver-car">رينو سيمبول - رمادي</div>
+                        <div class="driver-meta">
+                            <span>4.8 <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                            <span>2020 <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="status-indicator online"><div class="dot"></div> متاح</div>
+                </div>
+                <div class="driver-card">
+                    <img src="301 .jpg" alt="Peugeot 301" class="car-image">
+                    <div class="driver-info">
+                        <div class="driver-name">كريم ع. <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
+                        <div class="driver-car">بيجو 301 - أسود</div>
+                        <div class="driver-meta">
+                            <span>5.0 <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                            <span>2021 <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="status-indicator busy"><div class="dot"></div> مشغول</div>
+                </div>
             </div>
         </div>
 
-        <button class="btn-book" onclick="requestTaxi()">اطلب السائق الآن</button>
-    </div>
-
-    <div class="drivers-section">
-        <h2 class="section-title">السائقين المتوفرين</h2>
-        <p class="section-subtitle">سيارات حديثة وسائقين معتمدين</p>
-
-        <div class="drivers-grid">
-            <div class="driver-card">
-                <img src="aveo.jpg" alt="Aveo" class="car-image">
-                <div class="driver-info">
-                    <div class="driver-name">أحمد ب. <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                    <div class="driver-car">شيفروليه أفيو - أبيض</div>
-                    <div class="driver-meta">
-                        <span>4.9 <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
-                        <span>2019 <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></span>
-                    </div>
-                </div>
-                <div class="status-indicator online"><div class="dot"></div> متاح</div>
+        <div class="contact-section">
+            <h2 class="contact-title">خدمة الزبائن والتواصل</h2>
+            <div class="social-links">
+                <a href="https://tiktok.com" target="_blank" class="social-btn">
+                    <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                </a>
+                <a href="https://instagram.com" target="_blank" class="social-btn">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                </a>
+                <a href="https://wa.me/213551837779" target="_blank" class="social-btn">
+                    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                </a>
             </div>
-
-            <div class="driver-card">
-                <img src="chevroli .jpg" alt="Symbol" class="car-image">
-                <div class="driver-info">
-                    <div class="driver-name">ياسين م. <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                    <div class="driver-car">رينو سيمبول - رمادي</div>
-                    <div class="driver-meta">
-                        <span>4.8 <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
-                        <span>2020 <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></span>
-                    </div>
-                </div>
-                <div class="status-indicator online"><div class="dot"></div> متاح</div>
-            </div>
-
-            <div class="driver-card">
-                <img src="301 .jpg" alt="Peugeot 301" class="car-image">
-                <div class="driver-info">
-                    <div class="driver-name">كريم ع. <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                    <div class="driver-car">بيجو 301 - أسود</div>
-                    <div class="driver-meta">
-                        <span>5.0 <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
-                        <span>2021 <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></span>
-                    </div>
-                </div>
-                <div class="status-indicator busy"><div class="dot"></div> مشغول</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="contact-section">
-        <h2 class="contact-title">خدمة الزبائن والتواصل</h2>
-        <div class="social-links">
-            <a href="https://tiktok.com" target="_blank" class="social-btn">
-                <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-            </a>
-            <a href="https://instagram.com" target="_blank" class="social-btn">
-                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-            </a>
-            <a href="https://wa.me/213551837779" target="_blank" class="social-btn">
-                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-            </a>
         </div>
     </div>
 
+    <!-- ================= الصفحة 2: سجل الطلبات ================= -->
+    <div id="tab-history" class="tab-content">
+        <div class="empty-page">
+            <div class="empty-icon" style="color: var(--text-muted);">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            </div>
+            <h2>لا يوجد سجل طلبات</h2>
+            <p>عندما تقوم بطلب تكسي، سيظهر السجل هنا.</p>
+        </div>
+    </div>
+
+    <!-- ================= الصفحة 3: حسابي ================= -->
+    <div id="tab-account" class="tab-content">
+        <div class="empty-page">
+            <div class="empty-icon" style="color: var(--primary);">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+            <h2>فاروق خلفاوي</h2>
+            <p>مرحباً بك في تطبيق Taxi Pro</p>
+            <p style="margin-top: 15px; font-weight: 700; color: var(--primary);">0551 83 77 79</p>
+        </div>
+    </div>
+
+    <!-- ================= القائمة السفلية ================= -->
     <div class="bottom-nav">
-        <div class="nav-item active">
+        <div class="nav-item active" onclick="switchTab('home', this)">
             <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
             طلب
         </div>
-        <div class="nav-item">
+        <div class="nav-item" onclick="switchTab('history', this)">
             <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
             سجل
         </div>
-        <div class="nav-item">
+        <div class="nav-item" onclick="switchTab('account', this)">
             <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
             حسابي
         </div>
     </div>
 
     <script>
+        // --- دالة تبديل الصفحات ---
+        function switchTab(tabId, element) {
+            // 1. نخبوا كل الصفحات
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            // 2. نظهروا الصفحة المطلوبة
+            document.getElementById('tab-' + tabId).classList.add('active');
+            // 3. نبدلوا اللون تاع الأيقونات
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            // 4. نرجعوا لفوق الصفحة
+            window.scrollTo(0, 0);
+        }
+
+        // --- دالة طلب التكسي ---
         function requestTaxi() {
             const dest = document.getElementById('destination').value;
             if (!dest) {
