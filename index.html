@@ -23,35 +23,15 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background: var(--dark); color: var(--text); height: 100vh; overflow-y: auto; overflow-x: hidden; padding-bottom: 80px; }
 
-        /* 1. الواجهة الرئيسية (Hero) */
+        /* 1. الواجهة الرئيسية (Hero) - هنا درنا الصورة تبان 100% */
         .hero-section {
             height: 38vh;
-            /* هنا درنا تغطية خفيفة باش الصورة تبان */
-            background: linear-gradient(to bottom, rgba(18,18,18,0.1) 0%, rgba(18,18,18,0.8) 100%), url('hero.jpg') center/cover no-repeat;
+            background: url('hero.jpg') center/cover no-repeat; /* بلا أي تغطية */
             position: relative;
             border-bottom-left-radius: 30px;
             border-bottom-right-radius: 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-
-        /* الشريط العلوي الزجاجي */
-        .top-bar {
-            position: absolute; top: 20px; left: 20px; right: 20px;
-            background: rgba(30, 30, 30, 0.6); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
-            padding: 12px 18px; display: flex; justify-content: space-between; align-items: center;
-        }
-        .user-info { display: flex; align-items: center; gap: 10px; }
-        .avatar { width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: #000; font-size: 16px; }
-        .user-info h1 { font-size: 14px; font-weight: 700; }
-        .user-info p { font-size: 11px; color: var(--text-muted); }
-        .status-badge { background: rgba(37, 211, 102, 0.2); color: var(--green); padding: 5px 10px; border-radius: 30px; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
-        .status-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 1.5s infinite; }
-        
-        @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.5; } 100% { transform: scale(1); opacity: 1; } }
 
         /* 2. لوحة الحجز */
         .booking-panel {
@@ -127,22 +107,8 @@
 </head>
 <body>
 
-    <!-- 1. الواجهة -->
-    <div class="hero-section">
-        <div class="top-bar">
-            <div class="user-info">
-                <div class="avatar">F</div>
-                <div>
-                    <h1>فاروق</h1>
-                    <p>خنشلة، الجزائر</p>
-                </div>
-            </div>
-            <div class="status-badge">
-                <div class="status-dot"></div>
-                متصل
-            </div>
-        </div>
-    </div>
+    <!-- 1. الواجهة (الصورة تبان 100%) -->
+    <div class="hero-section"></div>
 
     <!-- 2. لوحة الحجز -->
     <div class="booking-panel">
