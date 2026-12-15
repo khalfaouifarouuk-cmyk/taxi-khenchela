@@ -50,17 +50,9 @@
         .section-title { font-size: 20px; font-weight: 700; margin-bottom: 5px; }
         .section-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
         .drivers-grid { display: flex; flex-direction: column; gap: 15px; }
-        
-        /* هنا حولنا الكارت لزر (عبارة عن رابط a) */
-        .driver-card {
-            background: var(--surface); border-radius: 20px; padding: 15px;
-            display: flex; align-items: center; gap: 15px;
-            border: 1px solid rgba(255,255,255,0.05); transition: 0.3s;
-            cursor: pointer; text-decoration: none; color: var(--text);
-        }
+        .driver-card { background: var(--surface); border-radius: 20px; padding: 15px; display: flex; align-items: center; gap: 15px; border: 1px solid rgba(255,255,255,0.05); transition: 0.3s; cursor: pointer; text-decoration: none; color: var(--text); }
         .driver-card:hover { border-color: rgba(255, 193, 7, 0.3); background: #252525; }
         .driver-card:active { transform: scale(0.98); }
-        
         .car-image { width: 85px; height: 65px; background: #333; border-radius: 12px; object-fit: cover; }
         .driver-info { flex: 1; }
         .driver-name { font-size: 16px; font-weight: 700; margin-bottom: 3px; display: flex; align-items: center; gap: 5px; }
@@ -82,7 +74,7 @@
         .social-btn svg { width: 24px; height: 24px; fill: #fff; transition: 0.3s; }
         .social-btn:hover svg { fill: #000; }
 
-        /* ============ 4. صفحة السائق (Profile) ============ */
+        /* ============ 4. صفحة السائق ============ */
         .driver-profile { padding: 30px 20px; min-height: 80vh; }
         .profile-header { text-align: center; margin-bottom: 30px; }
         .profile-image { width: 150px; height: 110px; object-fit: cover; border-radius: 20px; margin: 0 auto 20px; border: 3px solid var(--primary); background: #333; }
@@ -96,15 +88,44 @@
         .btn-confirm { width: 100%; background: var(--green); color: #fff; border: none; padding: 18px; border-radius: 18px; font-size: 17px; font-weight: 800; font-family: inherit; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2); }
         .btn-back { background: transparent; border: none; color: var(--text); font-size: 16px; font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 5px; margin-bottom: 20px; }
 
-        /* ============ 5. الصفحات الفارغة ============ */
+        /* ============ 5. صفحة تسجيل السائقين (جديدة) ============ */
+        .signup-page { padding: 30px 20px; min-height: 80vh; }
+        .signup-header { text-align: center; margin-bottom: 30px; }
+        .signup-header h1 { font-size: 26px; font-weight: 900; color: var(--primary); margin-bottom: 10px; }
+        .signup-header p { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
+        .signup-form { background: var(--surface); border-radius: 20px; padding: 25px; border: 1px solid rgba(255,255,255,0.05); }
+        .form-title { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 13px; color: var(--text-muted); font-weight: 600; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 14px 16px; background: var(--dark); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px; color: var(--text); font-family: inherit; font-size: 15px; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--primary); }
+        .form-group input::placeholder { color: #555; }
+        
+        .file-upload-wrapper {
+            background: var(--dark); border: 1px dashed rgba(255,255,255,0.1); border-radius: 12px;
+            padding: 20px; text-align: center; cursor: pointer; transition: 0.3s;
+        }
+        .file-upload-wrapper:hover { border-color: var(--primary); background: rgba(255, 193, 7, 0.05); }
+        .file-upload-wrapper input[type="file"] { display: none; }
+        .file-upload-icon { font-size: 30px; margin-bottom: 8px; color: var(--text-muted); }
+        .file-upload-text { font-size: 13px; color: var(--text-muted); }
+        .file-upload-text strong { color: var(--primary); }
+        .file-name { font-size: 12px; color: var(--green); margin-top: 8px; display: none; }
+
+        .btn-submit { width: 100%; background: var(--primary); color: #000; border: none; padding: 18px; border-radius: 18px; font-size: 17px; font-weight: 800; font-family: inherit; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 25px; box-shadow: 0 10px 20px rgba(255, 193, 7, 0.2); }
+
+        /* ============ 6. الصفحات الفارغة ============ */
         .empty-page { padding: 80px 20px; text-align: center; min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
         .empty-icon { font-size: 60px; margin-bottom: 20px; color: var(--text-muted); }
         .empty-page h2 { font-size: 24px; margin-bottom: 10px; }
         .empty-page p { color: var(--text-muted); font-size: 15px; }
 
-        /* ============ 6. القائمة السفلية ============ */
+        /* ============ 7. القائمة السفلية ============ */
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-around; padding: 10px 0 15px; z-index: 100; }
-        .nav-item { text-align: center; color: var(--text-muted); font-size: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: 0.3s; width: 33%; }
+        .nav-item { text-align: center; color: var(--text-muted); font-size: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: 0.3s; width: 25%; }
         .nav-item.active { color: var(--primary); }
         .nav-item svg { width: 24px; height: 24px; fill: currentColor; }
     </style>
@@ -138,8 +159,6 @@
             <h2 class="section-title">السائقين المتوفرين</h2>
             <p class="section-subtitle">سيارات حديثة وسائقين معتمدين</p>
             <div class="drivers-grid">
-                
-                <!-- السائق 1: حولناه لرابط onclick -->
                 <div class="driver-card" onclick="openDriverProfile('أحمد ب.', 'شيفروليه أفيو - أبيض', '4.9', '2019', 'aveo.jpg', '213551837779')">
                     <img src="aveo.jpg" alt="Aveo" class="car-image">
                     <div class="driver-info">
@@ -153,7 +172,6 @@
                     <div class="status-indicator online"><div class="dot"></div> متاح</div>
                 </div>
 
-                <!-- السائق 2 -->
                 <div class="driver-card" onclick="openDriverProfile('ياسين م.', 'رينو سيمبول - رمادي', '4.8', '2020', 'chevroli .jpg', '213551837779')">
                     <img src="chevroli .jpg" alt="Symbol" class="car-image">
                     <div class="driver-info">
@@ -167,7 +185,6 @@
                     <div class="status-indicator online"><div class="dot"></div> متاح</div>
                 </div>
 
-                <!-- السائق 3: هذا مكتوب عليه مشغول، تقدر تخليه ما يخدمش -->
                 <div class="driver-card" style="opacity: 0.6;" onclick="alert('هذا السائق مشغول حالياً، الرجاء اختيار سائق آخر.')">
                     <img src="301 .jpg" alt="Peugeot 301" class="car-image">
                     <div class="driver-info">
@@ -180,7 +197,6 @@
                     </div>
                     <div class="status-indicator busy"><div class="dot"></div> مشغول</div>
                 </div>
-
             </div>
         </div>
 
@@ -264,11 +280,77 @@
         </div>
     </div>
 
+    <!-- ============ الصفحة 5: تسجيل السائقين (جديدة) ============ -->
+    <div id="tab-signup" class="tab-content">
+        <div class="signup-page">
+            <div class="signup-header">
+                <h1>انضم إلى سائقي Taxi Pro</h1>
+                <p>سجل الآن، ارفع وثائقك، وابدأ القيادة على الفور.<br>سجل عن بعد بدون تنقل.</p>
+            </div>
+
+            <div class="signup-form">
+                <div class="form-title">المعلومات الشخصية</div>
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" id="s-name" placeholder="مثال: محمد أمين">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="s-phone" placeholder="05XX XX XX XX">
+                </div>
+
+                <div class="form-title">معلومات السيارة</div>
+                <div class="form-group">
+                    <label>نوع السيارة</label>
+                    <input type="text" id="s-car" placeholder="مثال: شيفروليه أفيو">
+                </div>
+                <div class="form-group">
+                    <label>رقم اللوحة</label>
+                    <input type="text" id="s-plate" placeholder="مثال: 12345 - 12">
+                </div>
+
+                <div class="form-title">الوثائق (اختياري)</div>
+                
+                <div class="form-group">
+                    <label>رخصة السياقة</label>
+                    <div class="file-upload-wrapper" onclick="document.getElementById('file-license').click()">
+                        <input type="file" id="file-license" accept="image/*" onchange="showFileName(this, 'name-license')">
+                        <div class="file-upload-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/></svg>
+                        </div>
+                        <div class="file-upload-text">اضغط لرفع الصورة</div>
+                        <div class="file-name" id="name-license"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>البطاقة الرمادية</label>
+                    <div class="file-upload-wrapper" onclick="document.getElementById('file-grey').click()">
+                        <input type="file" id="file-grey" accept="image/*" onchange="showFileName(this, 'name-grey')">
+                        <div class="file-upload-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/></svg>
+                        </div>
+                        <div class="file-upload-text">اضغط لرفع الصورة</div>
+                        <div class="file-name" id="name-grey"></div>
+                    </div>
+                </div>
+
+                <button class="btn-submit" onclick="submitDriver()">
+                    إرسال الطلب عبر واتساب
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ============ القائمة السفلية ============ -->
     <div class="bottom-nav">
         <div class="nav-item active" onclick="switchTab('home', this)">
             <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
             طلب
+        </div>
+        <div class="nav-item" onclick="switchTab('signup', this)">
+            <svg viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            سجل كسائق
         </div>
         <div class="nav-item" onclick="switchTab('history', this)">
             <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
@@ -281,16 +363,12 @@
     </div>
 
     <script>
-        // متغير باش نحفظو معلومات السائق المختار
         let selectedDriver = {};
 
-        // دالة فتح صفحة السائق
         function openDriverProfile(name, car, rating, year, image, phone) {
-            // نخبوا كلشي ونظهروا صفحة السائق
             document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
             document.getElementById('tab-driver').classList.add('active');
             
-            // نعمروا المعلومات
             document.getElementById('profileName').innerHTML = name + ' <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>';
             document.getElementById('profileCar').innerText = car;
             document.getElementById('profileRating').innerText = rating + ' ⭐';
@@ -301,13 +379,11 @@
             window.scrollTo(0, 0);
         }
 
-        // دالة تأكيد الحجز (كي تضغط على الزر في صفحة السائق)
         function confirmBooking() {
             const msg = `طلب حجز تكسي جديد\n\nالسائق: ${selectedDriver.name}\nالسيارة: ${selectedDriver.car}\nالانطلاق: خنشلة - موقعي الحالي\n\nالمرجو تأكيد الحجز.`;
             window.open(`https://wa.me/${selectedDriver.phone}?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
-        // دالة طلب تكسي (من الصفحة الرئيسية)
         function requestTaxi() {
             const dest = document.getElementById('destination').value;
             if (!dest) {
@@ -322,7 +398,6 @@
             window.open(`https://wa.me/213551837779?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
-        // دالة تبديل الصفحات
         function switchTab(tabId, element) {
             document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
             document.getElementById('tab-' + tabId).classList.add('active');
@@ -331,6 +406,35 @@
             if (element) element.classList.add('active');
             
             window.scrollTo(0, 0);
+        }
+
+        // --- دالة إظهار اسم الملف بعد الرفع ---
+        function showFileName(input, nameId) {
+            const fileName = input.files[0]?.name;
+            const nameEl = document.getElementById(nameId);
+            if (fileName) {
+                nameEl.innerText = 'تم اختيار: ' + fileName;
+                nameEl.style.display = 'block';
+            } else {
+                nameEl.style.display = 'none';
+            }
+        }
+
+        // --- دالة إرسال طلب السائق للواتساب ---
+        function submitDriver() {
+            const name = document.getElementById('s-name').value;
+            const phone = document.getElementById('s-phone').value;
+            const car = document.getElementById('s-car').value;
+            const plate = document.getElementById('s-plate').value;
+
+            if (!name || !phone || !car || !plate) {
+                alert('المرجو ملء جميع المعلومات الضرورية!');
+                return;
+            }
+
+            const msg = `🚖 *طلب تسجيل سائق جديد*\n\n👤 *الاسم:* ${name}\n📞 *الهاتف:* ${phone}\n🚗 *السيارة:* ${car}\n🔢 *رقم اللوحة:* ${plate}\n\n📄 *الوثائق:* المرجو إرسالها في نفس المحادثة بعد هذه الرسالة.`;
+            
+            window.open(`https://wa.me/213551837779?text=${encodeURIComponent(msg)}`, '_blank');
         }
     </script>
 </body>
